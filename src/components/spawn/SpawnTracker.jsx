@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import type { MilestoneInstance, SpawnRecord, SpeciesDefinition } from '../../types/genetics';
 import {
   createSpawnRecord,
   getDaysUntil,
@@ -10,22 +9,7 @@ import {
   saveCompletedMilestone,
 } from '../../lib/spawnTracker';
 
-interface Props {
-  species: SpeciesDefinition;
-  spawns: SpawnRecord[];
-  onSpawnsChange: (spawns: SpawnRecord[]) => void;
-  remindersEnabled: boolean;
-  onRemindersEnabledChange: (enabled: boolean) => void;
-  onRequestNotificationPermission: () => Promise<NotificationPermission | 'unsupported'>;
-}
-
-function MilestoneRow({
-  milestone,
-  onToggleComplete,
-}: {
-  milestone: MilestoneInstance;
-  onToggleComplete: (templateId: string, completed: boolean) => void;
-}) {
+function MilestoneRow({ milestone, onToggleComplete }) {
   const status = getMilestoneStatus(milestone);
   const daysUntil = getDaysUntil(milestone.targetDate);
 
@@ -63,17 +47,7 @@ function MilestoneRow({
   );
 }
 
-function SpawnCard({
-  spawn,
-  species,
-  onDelete,
-  onUpdate,
-}: {
-  spawn: SpawnRecord;
-  species: SpeciesDefinition;
-  onDelete: () => void;
-  onUpdate: (spawn: SpawnRecord) => void;
-}) {
+function SpawnCard({ spawn, species, onDelete, onUpdate }) {
   const [expanded, setExpanded] = useState(true);
   const milestones = useMemo(
     () => getMilestonesForSpawn(spawn, species),
@@ -85,7 +59,7 @@ function SpawnCard({
     (m) => m.enabled && !m.completed && getMilestoneStatus(m) !== 'completed',
   );
 
-  const handleToggleComplete = (templateId: string, completed: boolean) => {
+  const handleToggleComplete = (templateId, completed) => {
     saveCompletedMilestone(spawn.id, templateId, completed);
     onUpdate({ ...spawn });
   };
@@ -154,7 +128,7 @@ export function SpawnTracker({
   remindersEnabled,
   onRemindersEnabledChange,
   onRequestNotificationPermission,
-}: Props) {
+}) {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({
     pairName: '',
@@ -165,7 +139,7 @@ export function SpawnTracker({
     clutchSize: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.pairName.trim()) return;
 

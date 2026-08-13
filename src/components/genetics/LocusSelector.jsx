@@ -1,22 +1,11 @@
-import type { Locus, ParentGenotype } from '../../types/genetics';
 import { getDefaultGenotype } from '../../lib/geneticsEngine';
 
-interface Props {
-  locus: Locus;
-  parent: ParentGenotype;
-  onChange: (parent: ParentGenotype) => void;
-}
-
-function getSelection(parent: ParentGenotype, locus: Locus): [string, string] {
+function getSelection(parent, locus) {
   const sel = parent.loci.find((l) => l.locusId === locus.id);
   return sel?.alleles ?? getDefaultGenotype(locus);
 }
 
-function setAlleles(
-  parent: ParentGenotype,
-  locusId: string,
-  alleles: [string, string],
-): ParentGenotype {
+function setAlleles(parent, locusId, alleles) {
   const existing = parent.loci.find((l) => l.locusId === locusId);
   if (existing) {
     return {
@@ -30,20 +19,20 @@ function setAlleles(
   };
 }
 
-export function LocusSelector({ locus, parent, onChange }: Props) {
+export function LocusSelector({ locus, parent, onChange }) {
   const current = getSelection(parent, locus);
   const [allele1, allele2] = current;
 
-  const updateAllele = (index: 0 | 1, alleleId: string) => {
-    const next: [string, string] = index === 0 ? [alleleId, allele2] : [allele1, alleleId];
+  const updateAllele = (index, alleleId) => {
+    const next = index === 0 ? [alleleId, allele2] : [allele1, alleleId];
     onChange(setAlleles(parent, locus.id, next));
   };
 
-  const applyPreset = (preset: [string, string]) => {
+  const applyPreset = (preset) => {
     onChange(setAlleles(parent, locus.id, preset));
   };
 
-  const presets: { label: string; alleles: [string, string] }[] = [];
+  const presets = [];
 
   if (locus.alleles.length === 2) {
     const [a, b] = locus.alleles;

@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useRef } from 'react';
-import type { SpawnRecord } from '../types/genetics';
 import { getSpecies } from '../data/species';
 import { getMilestonesForSpawn, markMilestoneNotified } from '../lib/spawnTracker';
 
 const CHECK_INTERVAL_MS = 60_000;
 
-export function useReminders(spawns: SpawnRecord[], enabled: boolean) {
+export function useReminders(spawns, enabled) {
   const permissionRequested = useRef(false);
 
   const requestPermission = useCallback(async () => {
-    if (!('Notification' in window)) return 'unsupported' as const;
-    if (Notification.permission === 'granted') return 'granted' as const;
-    if (Notification.permission === 'denied') return 'denied' as const;
+    if (!('Notification' in window)) return 'unsupported';
+    if (Notification.permission === 'granted') return 'granted';
+    if (Notification.permission === 'denied') return 'denied';
     if (!permissionRequested.current) {
       permissionRequested.current = true;
       const result = await Notification.requestPermission();

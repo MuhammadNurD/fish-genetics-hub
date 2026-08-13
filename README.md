@@ -6,6 +6,7 @@ An all-in-one React app for betta fish breeding — genetics prediction and spaw
 
 ### Genetics Predictor
 - Input two parent genotypes across 12 betta loci (iridescent blue, spread, marble, extended red, melano, cambodian, and more)
+- **Photo AI assistant** — upload male/female photos for genotype suggestions and beginner-friendly explanations
 - Instant Punnett square breakdown per locus
 - Combined multi-locus offspring probability profiles
 - Toggle active loci to focus on relevant traits
@@ -52,6 +53,23 @@ npm run dev
 
 Open http://localhost:5173
 
+Photo analysis requires the API route. For local testing with AI:
+
+```bash
+cp .env.example .env.local   # add your OpenAI API key
+npx vercel dev               # or: npm run dev:vercel
+```
+
+## Deploy to Vercel
+
+1. Push the repo to GitHub (or import the folder in the [Vercel dashboard](https://vercel.com/new))
+2. Vercel auto-detects Vite — build command `npm run build`, output `dist`
+3. In **Project Settings → Environment Variables**, add:
+   - `OPENAI_API_KEY` — from [platform.openai.com](https://platform.openai.com/api-keys)
+4. Deploy
+
+The `/api/analyze-fish` serverless function handles photo analysis. You only pay OpenAI for usage (typically a few cents per photo with `gpt-4o-mini`).
+
 ## Build for Production
 
 ```bash
@@ -61,9 +79,9 @@ npm run preview
 
 ## Adding New Species
 
-1. Create a new file in `src/data/species/` (e.g. `guppy.ts`)
-2. Define loci and milestone templates using the `SpeciesDefinition` type
-3. Register it in `src/data/species/index.ts`
+1. Create a new file in `src/data/species/` (e.g. `guppy.js`)
+2. Define loci and milestone templates (see `betta.js` for structure)
+3. Register it in `src/data/species/index.js`
 
 The genetics engine and UI will automatically pick up the new species.
 

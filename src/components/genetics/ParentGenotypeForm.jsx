@@ -1,15 +1,8 @@
-import type { ParentGenotype, SpeciesDefinition } from '../../types/genetics';
 import { LocusSelector } from './LocusSelector';
+import { ParentPhotoAnalyzer } from './ParentPhotoAnalyzer';
 
-interface Props {
-  species: SpeciesDefinition;
-  parent: ParentGenotype;
-  onChange: (parent: ParentGenotype) => void;
-  accent: 'parent1' | 'parent2';
-}
-
-export function ParentGenotypeForm({ species, parent, onChange, accent }: Props) {
-  const layers = ['iridescent', 'black', 'red', 'pattern', 'modifier', 'fin'] as const;
+export function ParentGenotypeForm({ species, parent, onChange, accent, onLociActivated }) {
+  const layers = ['iridescent', 'black', 'red', 'pattern', 'modifier', 'fin'];
 
   return (
     <div className={`parent-form parent-${accent}`}>
@@ -23,9 +16,7 @@ export function ParentGenotypeForm({ species, parent, onChange, accent }: Props)
         />
         <select
           value={parent.sex ?? 'unknown'}
-          onChange={(e) =>
-            onChange({ ...parent, sex: e.target.value as ParentGenotype['sex'] })
-          }
+          onChange={(e) => onChange({ ...parent, sex: e.target.value })}
           className="sex-select"
         >
           <option value="unknown">Sex unknown</option>
@@ -33,6 +24,15 @@ export function ParentGenotypeForm({ species, parent, onChange, accent }: Props)
           <option value="female">♀ Female</option>
         </select>
       </div>
+
+      <ParentPhotoAnalyzer
+        species={species}
+        parent={parent}
+        onChange={onChange}
+        expectedSex={parent.sex === 'unknown' ? undefined : parent.sex}
+        accent={accent}
+        onLociActivated={onLociActivated}
+      />
 
       {layers.map((layer) => {
         const lociInLayer = species.loci.filter((l) => l.layer === layer);

@@ -1,11 +1,9 @@
-import type { SpeciesDefinition } from '../../types/genetics';
-
-export const bettaSpecies: SpeciesDefinition = {
+﻿export const bettaSpecies = {
   id: 'betta-splendens',
   name: 'Betta',
   scientificName: 'Betta splendens',
   description:
-    'Domestic betta color and pattern genetics. Results are Mendelian estimates — marble, red loss, and polygenic effects can vary in real spawns.',
+    'Domestic betta color and pattern genetics. Results are Mendelian estimates â€” marble, red loss, and polygenic effects can vary in real spawns.',
   loci: [
     {
       id: 'iridescent-blue',
@@ -38,11 +36,11 @@ export const bettaSpecies: SpeciesDefinition = {
       layer: 'pattern',
       inheritance: 'dominant',
       alleles: [
-        { id: 'Mb', symbol: 'Mb', label: 'Marble', description: 'Jumping gene — unpredictable patch expression' },
+        { id: 'Mb', symbol: 'Mb', label: 'Marble', description: 'Jumping gene â€” unpredictable patch expression' },
         { id: '+', symbol: '+', label: 'Non-marble', description: 'Stable solid coloration' },
       ],
       dominantAlleleId: 'Mb',
-      notes: 'Marble is a transposon. Phenotype can shift over the fish\'s life — treat probabilities as rough guides.',
+      notes: 'Marble is a transposon. Phenotype can shift over the fish\'s life â€” treat probabilities as rough guides.',
     },
     {
       id: 'extended-red',
@@ -77,10 +75,10 @@ export const bettaSpecies: SpeciesDefinition = {
       inheritance: 'recessive',
       alleles: [
         { id: 'NR', symbol: 'NR', label: 'Normal red layer', description: 'Standard red pigment pathway' },
-        { id: 'nr1', symbol: 'nr¹', label: 'Yellow non-red', description: 'Yellow where red would appear' },
-        { id: 'nr2', symbol: 'nr²', label: 'Orange non-red', description: 'Orange where red would appear' },
+        { id: 'nr1', symbol: 'nrÂ¹', label: 'Yellow non-red', description: 'Yellow where red would appear' },
+        { id: 'nr2', symbol: 'nrÂ²', label: 'Orange non-red', description: 'Orange where red would appear' },
       ],
-      notes: 'nr¹/nr¹ = yellow, nr²/nr² = orange. Crosses between nr types produce intermediate tones.',
+      notes: 'nrÂ¹/nrÂ¹ = yellow, nrÂ²/nrÂ² = orange. Crosses between nr types produce intermediate tones.',
     },
     {
       id: 'melano',
@@ -90,7 +88,7 @@ export const bettaSpecies: SpeciesDefinition = {
       inheritance: 'recessive',
       alleles: [
         { id: 'M', symbol: 'M', label: 'Normal black', description: 'Standard melanocyte expression' },
-        { id: 'm', symbol: 'm', label: 'Melano', description: 'Dense black — melano females often infertile' },
+        { id: 'm', symbol: 'm', label: 'Melano', description: 'Dense black â€” melano females often infertile' },
       ],
       carrierHidden: true,
       notes: 'mm = melano black. Melano females are typically infertile; use steel blue females in melano projects.',
@@ -114,7 +112,7 @@ export const bettaSpecies: SpeciesDefinition = {
       inheritance: 'recessive',
       alleles: [
         { id: 'B', symbol: 'B', label: 'Normal density', description: 'Standard black pigment density' },
-        { id: 'b', symbol: 'b', label: 'Blond', description: 'Reduced black — pastels, bright reds' },
+        { id: 'b', symbol: 'b', label: 'Blond', description: 'Reduced black â€” pastels, bright reds' },
       ],
       carrierHidden: true,
     },
@@ -159,7 +157,7 @@ export const bettaSpecies: SpeciesDefinition = {
     {
       id: 'egg-hatch',
       name: 'Egg Hatch',
-      description: 'Eggs hatch into wrigglers — male should still tend the nest.',
+      description: 'Eggs hatch into wrigglers â€” male should still tend the nest.',
       daysFromSpawn: 2,
       category: 'development',
     },
@@ -187,21 +185,21 @@ export const bettaSpecies: SpeciesDefinition = {
     {
       id: 'juvenile-transition',
       name: 'Juvenile Transition',
-      description: 'Increase feeding size; begin grading aggression. Microworms → BBS → grindal worms.',
+      description: 'Increase feeding size; begin grading aggression. Microworms â†’ BBS â†’ grindal worms.',
       daysFromSpawn: 28,
       category: 'feeding',
     },
     {
       id: 'sexing-age',
       name: 'Sexing Age',
-      description: 'Early sexing possible around 8–12 weeks; separate males as aggression increases.',
+      description: 'Early sexing possible around 8â€“12 weeks; separate males as aggression increases.',
       daysFromSpawn: 60,
       category: 'breeding',
     },
     {
       id: 'breeding-age',
       name: 'Breeding Age',
-      description: 'Most lines mature for breeding around 4–6 months with proper conditioning.',
+      description: 'Most lines mature for breeding around 4â€“6 months with proper conditioning.',
       daysFromSpawn: 120,
       category: 'breeding',
     },

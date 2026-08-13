@@ -4,15 +4,12 @@ import { GeneticsPredictor } from './components/genetics/GeneticsPredictor';
 import { SpawnTracker } from './components/spawn/SpawnTracker';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useReminders } from './hooks/useReminders';
-import type { SpawnRecord } from './types/genetics';
 import './App.css';
 
-type Tab = 'genetics' | 'spawn';
-
 function App() {
-  const [activeTab, setActiveTab] = useState<Tab>('genetics');
+  const [activeTab, setActiveTab] = useState('genetics');
   const [speciesId, setSpeciesId] = useState(getDefaultSpecies().id);
-  const [spawns, setSpawns] = useLocalStorage<SpawnRecord[]>('fish-hub-spawns', []);
+  const [spawns, setSpawns] = useLocalStorage('fish-hub-spawns', []);
   const [remindersEnabled, setRemindersEnabled] = useLocalStorage('fish-hub-reminders', false);
 
   const allSpecies = getAllSpecies();

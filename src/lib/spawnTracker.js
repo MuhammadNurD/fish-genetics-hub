@@ -1,42 +1,32 @@
-import type {
-  MilestoneInstance,
-  SpawnMilestoneTemplate,
-  SpawnRecord,
-  SpeciesDefinition,
-} from '../types/genetics';
-
-export function generateId(): string {
+export function generateId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-export function addDays(isoDate: string, days: number): string {
+export function addDays(isoDate, days) {
   const d = new Date(isoDate);
   d.setDate(d.getDate() + days);
   return d.toISOString().split('T')[0];
 }
 
-export function daysBetween(from: string, to: string): number {
+export function daysBetween(from, to) {
   const a = new Date(from);
   const b = new Date(to);
   const diff = b.getTime() - a.getTime();
   return Math.round(diff / (1000 * 60 * 60 * 24));
 }
 
-export function getMilestonesForSpawn(
-  spawn: SpawnRecord,
-  species: SpeciesDefinition,
-): MilestoneInstance[] {
+export function getMilestonesForSpawn(spawn, species) {
   const templates = species.defaultMilestones ?? [];
   const completedKey = `spawn-completed-${spawn.id}`;
 
-  let completedIds: string[] = [];
+  let completedIds = [];
   try {
     completedIds = JSON.parse(localStorage.getItem(completedKey) ?? '[]');
   } catch {
     completedIds = [];
   }
 
-  let notifiedIds: string[] = [];
+  let notifiedIds = [];
   try {
     notifiedIds = JSON.parse(localStorage.getItem(`spawn-notified-${spawn.id}`) ?? '[]');
   } catch {
@@ -62,7 +52,7 @@ export function getMilestonesForSpawn(
   });
 }
 
-export function getMilestoneStatus(milestone: MilestoneInstance): 'upcoming' | 'today' | 'overdue' | 'completed' {
+export function getMilestoneStatus(milestone) {
   if (milestone.completed) return 'completed';
 
   const today = new Date().toISOString().split('T')[0];
@@ -71,14 +61,14 @@ export function getMilestoneStatus(milestone: MilestoneInstance): 'upcoming' | '
   return 'upcoming';
 }
 
-export function getDaysUntil(targetDate: string): number {
+export function getDaysUntil(targetDate) {
   const today = new Date().toISOString().split('T')[0];
   return daysBetween(today, targetDate);
 }
 
-export function saveCompletedMilestone(spawnId: string, templateId: string, completed: boolean): void {
+export function saveCompletedMilestone(spawnId, templateId, completed) {
   const key = `spawn-completed-${spawnId}`;
-  let ids: string[] = [];
+  let ids = [];
   try {
     ids = JSON.parse(localStorage.getItem(key) ?? '[]');
   } catch {
@@ -94,9 +84,9 @@ export function saveCompletedMilestone(spawnId: string, templateId: string, comp
   localStorage.setItem(key, JSON.stringify(ids));
 }
 
-export function markMilestoneNotified(spawnId: string, templateId: string): void {
+export function markMilestoneNotified(spawnId, templateId) {
   const key = `spawn-notified-${spawnId}`;
-  let ids: string[] = [];
+  let ids = [];
   try {
     ids = JSON.parse(localStorage.getItem(key) ?? '[]');
   } catch {
@@ -108,10 +98,7 @@ export function markMilestoneNotified(spawnId: string, templateId: string): void
   }
 }
 
-export function createSpawnRecord(
-  speciesId: string,
-  data: Pick<SpawnRecord, 'pairName' | 'maleName' | 'femaleName' | 'spawnDate' | 'notes' | 'clutchSize'>,
-): SpawnRecord {
+export function createSpawnRecord(speciesId, data) {
   return {
     id: generateId(),
     speciesId,
@@ -120,14 +107,14 @@ export function createSpawnRecord(
   };
 }
 
-export const MILESTONE_CATEGORY_LABELS: Record<SpawnMilestoneTemplate['category'], string> = {
+export const MILESTONE_CATEGORY_LABELS = {
   development: 'Development',
   feeding: 'Feeding',
   care: 'Care',
   breeding: 'Breeding',
 };
 
-export const MILESTONE_CATEGORY_COLORS: Record<SpawnMilestoneTemplate['category'], string> = {
+export const MILESTONE_CATEGORY_COLORS = {
   development: '#4fc3f7',
   feeding: '#81c784',
   care: '#ffb74d',

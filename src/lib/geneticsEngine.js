@@ -1,44 +1,32 @@
-import type {
-  GenotypeSelection,
-  Locus,
-  LocusCrossResult,
-  ParentGenotype,
-  PhenotypeResult,
-} from '../types/genetics';
-
-function sortAllelePair(a: string, b: string): [string, string] {
+function sortAllelePair(a, b) {
   return a <= b ? [a, b] : [b, a];
 }
 
-function genotypeKey(alleles: [string, string]): string {
+function genotypeKey(alleles) {
   const [a, b] = sortAllelePair(alleles[0], alleles[1]);
   return a === b ? `${a}${a}` : `${a}${b}`;
 }
 
-function getAlleleSymbol(locus: Locus, alleleId: string): string {
+function getAlleleSymbol(locus, alleleId) {
   return locus.alleles.find((a) => a.id === alleleId)?.symbol ?? alleleId;
 }
 
-function formatGenotypeDisplay(locus: Locus, alleles: [string, string]): string {
+function formatGenotypeDisplay(locus, alleles) {
   const [a, b] = sortAllelePair(alleles[0], alleles[1]);
   const symA = getAlleleSymbol(locus, a);
   const symB = getAlleleSymbol(locus, b);
   return a === b ? `${symA}${symA}` : `${symA}${symB}`;
 }
 
-function crossSingleLocus(
-  locus: Locus,
-  parent1: [string, string],
-  parent2: [string, string],
-): LocusCrossResult {
+function crossSingleLocus(locus, parent1, parent2) {
   const gametes1 = [parent1[0], parent1[1]];
   const gametes2 = [parent2[0], parent2[1]];
 
-  const punnettSquare: string[][] = [];
-  const genotypeCounts = new Map<string, { alleles: [string, string]; count: number }>();
+  const punnettSquare = [];
+  const genotypeCounts = new Map();
 
   for (const g1 of gametes1) {
-    const row: string[] = [];
+    const row = [];
     for (const g2 of gametes2) {
       const alleles = sortAllelePair(g1, g2);
       const key = genotypeKey(alleles);
@@ -70,11 +58,8 @@ function crossSingleLocus(
   };
 }
 
-function derivePhenotypes(
-  locus: Locus,
-  genotypes: { genotype: string; alleles: [string, string]; probability: number }[],
-): { label: string; probability: number }[] {
-  const phenotypeMap = new Map<string, number>();
+function derivePhenotypes(locus, genotypes) {
+  const phenotypeMap = new Map();
 
   for (const gt of genotypes) {
     const label = getPhenotypeLabel(locus, gt.alleles);
@@ -86,10 +71,10 @@ function derivePhenotypes(
     .sort((a, b) => b.probability - a.probability);
 }
 
-function getPhenotypeLabel(locus: Locus, alleles: [string, string]): string {
+function getPhenotypeLabel(locus, alleles) {
   const [a, b] = alleles;
-  const has = (id: string) => a === id || b === id;
-  const homozygous = (id: string) => a === id && b === id;
+  const has = (id) => a === id || b === id;
+  const homozygous = (id) => a === id && b === id;
   const heterozygous = a !== b;
 
   switch (locus.id) {
@@ -154,36 +139,26 @@ function getPhenotypeLabel(locus: Locus, alleles: [string, string]): string {
   }
 }
 
-export function crossLocus(
-  locus: Locus,
-  parent1Selection: GenotypeSelection | undefined,
-  parent2Selection: GenotypeSelection | undefined,
-): LocusCrossResult | null {
+export function crossLocus(locus, parent1Selection, parent2Selection) {
   if (!parent1Selection || !parent2Selection) return null;
   return crossSingleLocus(locus, parent1Selection.alleles, parent2Selection.alleles);
 }
 
-export function crossAllLoci(
-  loci: Locus[],
-  parent1: ParentGenotype,
-  parent2: ParentGenotype,
-): LocusCrossResult[] {
+export function crossAllLoci(loci, parent1, parent2) {
   return loci
     .map((locus) => {
       const p1 = parent1.loci.find((g) => g.locusId === locus.id);
       const p2 = parent2.loci.find((g) => g.locusId === locus.id);
       return crossLocus(locus, p1, p2);
     })
-    .filter((r): r is LocusCrossResult => r !== null);
+    .filter((r) => r !== null);
 }
 
 /** Combine independent locus outcomes into full offspring genotype combinations */
-export function combineMultiLocus(
-  crossResults: LocusCrossResult[],
-): PhenotypeResult[] {
+export function combineMultiLocus(crossResults) {
   if (crossResults.length === 0) return [];
 
-  let combinations: PhenotypeResult[] = [
+  let combinations = [
     {
       label: '',
       probability: 1,
@@ -193,7 +168,7 @@ export function combineMultiLocus(
   ];
 
   for (const result of crossResults) {
-    const next: PhenotypeResult[] = [];
+    const next = [];
 
     for (const combo of combinations) {
       for (const gt of result.genotypeProbabilities) {
@@ -219,8 +194,7 @@ export function combineMultiLocus(
     combinations = next;
   }
 
-  // Merge identical labels
-  const merged = new Map<string, PhenotypeResult>();
+  const merged = new Map();
   for (const c of combinations) {
     const existing = merged.get(c.label);
     if (existing) {
@@ -233,7 +207,7 @@ export function combineMultiLocus(
   return Array.from(merged.values()).sort((a, b) => b.probability - a.probability);
 }
 
-export function getDefaultGenotype(locus: Locus): [string, string] {
+export function getDefaultGenotype(locus) {
   const wildTypeAllele = locus.alleles[locus.alleles.length - 1]?.id ?? locus.alleles[0].id;
   const dominant = locus.dominantAlleleId;
 
@@ -268,7 +242,7 @@ export function getDefaultGenotype(locus: Locus): [string, string] {
   }
 }
 
-export function createEmptyParent(label: string, loci: Locus[]): ParentGenotype {
+export function createEmptyParent(label, loci) {
   return {
     label,
     sex: 'unknown',
@@ -279,6 +253,6 @@ export function createEmptyParent(label: string, loci: Locus[]): ParentGenotype 
   };
 }
 
-export function formatPercent(probability: number): string {
+export function formatPercent(probability) {
   return `${(probability * 100).toFixed(1)}%`;
 }

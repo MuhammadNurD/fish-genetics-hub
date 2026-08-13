@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export function useLocalStorage<T>(key: string, initialValue: T) {
-  const readValue = useCallback((): T => {
+export function useLocalStorage(key, initialValue) {
+  const readValue = useCallback(() => {
     try {
       const item = window.localStorage.getItem(key);
-      return item ? (JSON.parse(item) as T) : initialValue;
+      return item ? JSON.parse(item) : initialValue;
     } catch {
       return initialValue;
     }
   }, [key, initialValue]);
 
-  const [storedValue, setStoredValue] = useState<T>(readValue);
+  const [storedValue, setStoredValue] = useState(readValue);
 
   const setValue = useCallback(
-    (value: T | ((prev: T) => T)) => {
+    (value) => {
       const next = value instanceof Function ? value(storedValue) : value;
       setStoredValue(next);
       window.localStorage.setItem(key, JSON.stringify(next));
@@ -25,5 +25,5 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     setStoredValue(readValue());
   }, [readValue]);
 
-  return [storedValue, setValue] as const;
+  return [storedValue, setValue];
 }

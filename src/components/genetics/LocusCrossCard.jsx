@@ -1,12 +1,6 @@
-import type { LocusCrossResult } from '../../types/genetics';
 import { formatPercent } from '../../lib/geneticsEngine';
 
-interface Props {
-  result: LocusCrossResult;
-  expanded?: boolean;
-}
-
-export function LocusCrossCard({ result, expanded = false }: Props) {
+export function LocusCrossCard({ result, expanded = false }) {
   const { locus, punnettSquare, genotypeProbabilities, phenotypeProbabilities } = result;
 
   return (

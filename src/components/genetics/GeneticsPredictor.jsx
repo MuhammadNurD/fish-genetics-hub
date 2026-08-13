@@ -1,21 +1,16 @@
 import { useMemo, useState } from 'react';
-import type { ParentGenotype, SpeciesDefinition } from '../../types/genetics';
 import { combineMultiLocus, createEmptyParent, crossAllLoci, formatPercent } from '../../lib/geneticsEngine';
 import { ParentGenotypeForm } from './ParentGenotypeForm';
 import { LocusCrossCard } from './LocusCrossCard';
 
-interface Props {
-  species: SpeciesDefinition;
-}
-
-export function GeneticsPredictor({ species }: Props) {
-  const [parent1, setParent1] = useState<ParentGenotype>(() =>
+export function GeneticsPredictor({ species }) {
+  const [parent1, setParent1] = useState(() =>
     createEmptyParent('Parent 1 (♂)', species.loci),
   );
-  const [parent2, setParent2] = useState<ParentGenotype>(() =>
+  const [parent2, setParent2] = useState(() =>
     createEmptyParent('Parent 2 (♀)', species.loci),
   );
-  const [activeLoci, setActiveLoci] = useState<Set<string>>(
+  const [activeLoci, setActiveLoci] = useState(
     () => new Set(['iridescent-blue', 'spread', 'marble', 'extended-red', 'melano']),
   );
   const [showAllLoci, setShowAllLoci] = useState(false);
@@ -32,11 +27,20 @@ export function GeneticsPredictor({ species }: Props) {
 
   const topOutcomes = combinedOutcomes.slice(0, 12);
 
-  const toggleLocus = (locusId: string) => {
+  const toggleLocus = (locusId) => {
     setActiveLoci((prev) => {
       const next = new Set(prev);
       if (next.has(locusId)) next.delete(locusId);
       else next.add(locusId);
+      return next;
+    });
+  };
+
+  const activateLoci = (locusIds) => {
+    if (locusIds.length === 0) return;
+    setActiveLoci((prev) => {
+      const next = new Set(prev);
+      for (const id of locusIds) next.add(id);
       return next;
     });
   };
@@ -52,10 +56,22 @@ export function GeneticsPredictor({ species }: Props) {
         <div>
           <h2>Genetics Predictor</h2>
           <p className="section-subtitle">
-            Select parent genotypes for {species.name} ({species.scientificName}). Probabilities update instantly.
+            Select parent genotypes for {species.name} ({species.scientificName}), or upload photos and let AI
+            suggest genotypes while you learn. Probabilities update instantly once alleles are set.
           </p>
         </div>
       </header>
+
+      <div className="photo-mode-banner card">
+        <div>
+          <strong>New to genotypes?</strong>
+          <p>
+            Upload a photo of each parent above their genotype form. Click <em>Analyze with AI</em> to get a plain-English
+            explanation and suggested allele settings. Review the suggestions, apply the ones you trust, then scroll down
+            to see offspring probabilities.
+          </p>
+        </div>
+      </div>
 
       <div className="locus-toggle-bar">
         <span className="toggle-label">Active loci:</span>
@@ -77,6 +93,7 @@ export function GeneticsPredictor({ species }: Props) {
           parent={parent1}
           onChange={setParent1}
           accent="parent1"
+          onLociActivated={activateLoci}
         />
         <div className="swap-container">
           <button type="button" className="swap-btn" onClick={swapParents} title="Swap parents">
@@ -88,6 +105,7 @@ export function GeneticsPredictor({ species }: Props) {
           parent={parent2}
           onChange={setParent2}
           accent="parent2"
+          onLociActivated={activateLoci}
         />
       </div>
 
