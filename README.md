@@ -1,12 +1,12 @@
 # Fish Genetics Hub
 
-An all-in-one React app for betta fish breeding — genetics prediction and spawn/clutch tracking with milestone reminders. Built with scalability in mind so additional fish species can be added later.
+An all-in-one React app for betta fish breeding genetics prediction and spawn/clutch tracking with milestone reminders. Built with scalability in mind so additional fish species can be added later.
 
 ## Features
 
 ### Genetics Predictor
 - Input two parent genotypes across 12 betta loci (iridescent blue, spread, marble, extended red, melano, cambodian, and more)
-- **Photo AI assistant** — upload male/female photos for genotype suggestions and beginner-friendly explanations
+- **Photo AI assistant**, upload male/female photos for genotype suggestions and beginner-friendly explanations
 - Instant Punnett square breakdown per locus
 - Combined multi-locus offspring probability profiles
 - Toggle active loci to focus on relevant traits
