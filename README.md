@@ -17,6 +17,32 @@ An all-in-one React app for betta fish breeding — genetics prediction and spaw
 - Browser notification reminders on milestone dates (opt-in)
 - All data persisted in localStorage
 
+## Branch Workflow
+
+This repo uses three branches — see [BRANCHES.md](./BRANCHES.md):
+
+| Branch | Role |
+|--------|------|
+| `dev/feature` | Active development (default) |
+| `dev/merge` | Integration / staging |
+| `main` | Production releases |
+
+## Connect to GitHub
+
+```bash
+gh auth login
+./scripts/push-to-github.sh fish-genetics-hub
+```
+
+Or create the repo manually on GitHub, then:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/fish-genetics-hub.git
+git push -u origin main dev/merge dev/feature
+```
+
+Set **main** as the default branch in GitHub repo settings after the first push.
+
 ## Getting Started
 
 ```bash
